@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07100f">
+    <title>Mycelium Polariscope — Level 1</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Mycelium Polariscope game">
+      <canvas id="forest" aria-label="Underground fungal forest. Move with WASD or arrow keys, use Q or R to aim the polariscope at the transparent bridge and reveal its stress lines, press E near a signal node to connect it, and press Space to pulse.">
+        Your browser does not support HTML canvas.
+      </canvas>
+
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Mycelium Polariscope home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>MYCELIUM <i>POLARISCOPE</i></span>
+        </a>
+        <div class="level-tag"><span class="status-dot"></span> FIELD TRAINING <b id="level-number">01</b></div>
+      </header>
+
+      <section class="intro" aria-labelledby="level-title">
+        <p class="eyebrow"><span id="level-heading">LEVEL 1</span><span class="eyebrow-line"></span> <span id="level-subtitle">THE HOLLOW BELOW</span></p>
+        <h1 id="level-title"><span id="level-title-start">A forest,</span><br><em id="level-title-end">beneath the forest.</em></h1>
+        <p class="intro-copy" id="intro-copy">Follow the living light. The mycelium remembers every path.</p>
+      </section>
+
+      <aside class="objective" aria-label="Training objective">
+        <span class="objective-icon" aria-hidden="true">⌖</span>
+        <div>
+          <p class="panel-label" id="objective-heading">YOUR FIRST SIGNAL</p>
+          <p id="objective-copy">Highlight <strong>all 3 stress lines</strong></p>
+        </div>
+        <span class="objective-count"><b id="objective-progress">00</b> <i id="objective-total">/ 03</i></span>
+      </aside>
+      <section class="polariscope" id="polariscope" aria-labelledby="polariscope-title">
+        <div class="scope-heading">
+          <p class="scope-title" id="polariscope-title">POLARISCOPE ARRAY</p>
+          <p class="scope-state" id="scope-state" aria-live="polite">ROTATE TO BRIDGE</p>
+        </div>
+        <div class="scope-body">
+          <div class="scope-face" aria-hidden="true">
+            <span class="scope-ring"></span>
+            <span class="scope-bearing"></span>
+            <span class="filter-assembly" id="filter-assembly">
+              <span class="filter-axis filter-axis-a"></span>
+              <span class="filter-axis filter-axis-b"></span>
+              <span class="filter-hub"></span>
+            </span>
+            <span class="scope-center"></span>
+          </div>
+          <div class="scope-readout">
+            <p><span id="scope-target-label">BRIDGE</span> <b id="bridge-bearing">018°</b></p>
+            <p>FILTER <b id="filter-angle">000°</b></p>
+            <div class="scope-timer" id="challenge-timer" hidden>
+              <span>TIME LEFT</span>
+              <b id="challenge-countdown" role="timer" aria-live="off">01:00</b>
+            </div>
+            <div class="scope-attempts" id="challenge-attempts" hidden>
+              <span>ROUTE ATTEMPTS</span>
+              <b id="attempts-remaining">05</b>
+            </div>
+            <div class="scope-attempts" id="alignment-attempts" hidden>
+              <span>FILTER TURNS</span>
+              <b id="alignment-attempts-remaining">22</b>
+            </div>
+            <div class="scope-controls" aria-label="Rotate crossed filters">
+              <button type="button" class="rotate-button" id="rotate-counterclockwise" aria-label="Rotate filters counterclockwise (Q)" title="Rotate counterclockwise · Q">
+                <span aria-hidden="true">↶</span><kbd>Q</kbd>
+              </button>
+              <button type="button" class="rotate-button" id="rotate-clockwise" aria-label="Rotate filters clockwise (R)" title="Rotate clockwise · R">
+                <span aria-hidden="true">↷</span><kbd>R</kbd>
+              </button>
+            </div>
+          </div>
+        <section class="lane-filter-bank" id="lane-filter-bank" aria-label="Independently rotate each lane's polariscope filters" hidden>
+          <article class="lane-filter-card" id="lane-filter-card-a">
+            <div class="lane-filter-dial" aria-hidden="true">
+              <span class="lane-filter-assembly" id="lane-a-filter-assembly">
+                <span class="lane-filter-axis lane-filter-axis-a"></span>
+                <span class="lane-filter-axis lane-filter-axis-b"></span>
+                <span class="lane-filter-hub"></span>
+              </span>
+            </div>
+            <div class="lane-filter-info">
+              <p class="lane-filter-title"><b>LANE A</b><span id="lane-a-filter-angle">035°</span></p>
+              <p class="lane-filter-bearing">BEARING <b id="lane-a-bearing">020°</b></p>
+              <div class="lane-filter-actions">
+                <button type="button" class="lane-filter-rotate" data-lane="A" data-direction="-1" aria-label="Rotate Lane A filters counterclockwise"><span aria-hidden="true">↶</span><kbd>Q</kbd></button>
+                <button type="button" class="lane-filter-rotate" data-lane="A" data-direction="1" aria-label="Rotate Lane A filters clockwise"><span aria-hidden="true">↷</span><kbd>R</kbd></button>
+              </div>
+            </div>
+          </article>
+          <article class="lane-filter-card" id="lane-filter-card-b">
+            <div class="lane-filter-dial" aria-hidden="true">
+              <span class="lane-filter-assembly" id="lane-b-filter-assembly">
+                <span class="lane-filter-axis lane-filter-axis-a"></span>
+                <span class="lane-filter-axis lane-filter-axis-b"></span>
+                <span class="lane-filter-hub"></span>
+              </span>
+            </div>
+            <div class="lane-filter-info">
+              <p class="lane-filter-title"><b>LANE B</b><span id="lane-b-filter-angle">035°</span></p>
+              <p class="lane-filter-bearing">BEARING <b id="lane-b-bearing">139°</b></p>
+              <div class="lane-filter-actions">
+                <button type="button" class="lane-filter-rotate" data-lane="B" data-direction="-1" aria-label="Rotate Lane B filters counterclockwise"><span aria-hidden="true">↶</span><kbd>Q</kbd></button>
+                <button type="button" class="lane-filter-rotate" data-lane="B" data-direction="1" aria-label="Rotate Lane B filters clockwise"><span aria-hidden="true">↷</span><kbd>R</kbd></button>
+              </div>
+            </div>
+          </article>
+        </section>
+        </div>
+      </section>
+      <section class="route-picker" id="route-picker" aria-label="Choose a hyphae pathway" hidden>
+        <p class="route-picker-title" id="route-picker-title">SELECT HYPHAE ROUTE <span>1–5</span></p>
+        <div class="route-options">
+          <button type="button" class="route-choice" data-route="upper" aria-label="Choose route 1, high spore dead end" aria-pressed="false"><kbd>1</kbd><span>HIGH</span></button>
+          <button type="button" class="route-choice" data-route="bridge" aria-label="Choose route 2, first transparent bridge" aria-pressed="false"><kbd>2</kbd><span>BRIDGE A</span></button>
+          <button type="button" class="route-choice" data-route="bridge-b" aria-label="Choose route 3, second transparent bridge" aria-pressed="false"><kbd>3</kbd><span>BRIDGE B</span></button>
+          <button type="button" class="route-choice" data-route="bridge-c" aria-label="Choose route 4, third transparent bridge" aria-pressed="false"><kbd>4</kbd><span>BRIDGE C</span></button>
+          <button type="button" class="route-choice" data-route="lower" aria-label="Choose route 5, low spore dead end" aria-pressed="false"><kbd>5</kbd><span>LOW</span></button>
+        </div>
+      </section>
+      <section class="completion-overlay" id="completion-panel" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
+        <div class="completion-card" id="completion-card">
+          <p class="completion-kicker" id="completion-kicker">FIELD TRAINING&nbsp; / &nbsp;LEVEL 01</p>
+          <span class="completion-mark" aria-hidden="true">✳</span>
+          <h2 id="completion-title">LEVEL 1 COMPLETE</h2>
+          <p class="completion-copy" id="completion-copy">All required stress lines are revealed. The bridge is mapped.</p>
+          <div class="completion-score">
+            <span id="completion-score-label">LEVEL SCORE</span>
+            <strong id="completion-score">0000</strong>
+            <small id="completion-time">0.0 SEC</small>
+          </div>
+          <p class="completion-lines"><span id="completion-stat-label">STRESS LINES</span> <b id="completion-lines">03 / 03</b></p>
+          <section class="victory-summary" id="victory-summary" aria-label="Final campaign results" hidden>
+            <div class="victory-stat">
+              <span>LEVELS COMPLETED</span>
+              <b id="victory-levels-completed">04 / 04</b>
+            </div>
+            <div class="victory-stat">
+              <span>FINAL TIME LEFT</span>
+              <b id="victory-time-remaining">00:00</b>
+            </div>
+            <div class="victory-stat victory-stat-performance">
+              <span>PERFORMANCE</span>
+              <b id="victory-performance">FIELD SURVIVOR</b>
+              <small id="victory-performance-detail"></small>
+            </div>
+          </section>
+          <button type="button" class="next-level-button" id="next-level-button"><span id="next-level-label">NEXT LEVEL</span><span aria-hidden="true">↗</span></button>
+          <div class="victory-actions" id="victory-actions" hidden>
+            <button type="button" class="victory-action" id="restart-final-level-button">RESTART LEVEL 4</button>
+            <button type="button" class="victory-action victory-action-primary" id="play-again-button">PLAY AGAIN</button>
+          </div>
+          <p class="next-level-status" id="next-level-status" aria-live="polite"></p>
+        </div>
+      </section>
+      <p class="sr-only" id="interaction-status" aria-live="polite" aria-atomic="true"></p>
+
+      <div class="coordinates" aria-hidden="true">
+        <span>DEPTH <b>−248 M</b></span>
+        <span class="coordinate-divider"></span>
+        <span>BIOME <b>MYCELIAL</b></span>
+      </div>
+
+      <footer class="controls">
+        <span class="controls-label">MOVE THROUGH THE GROTTO</span>
+        <span class="key-group" aria-label="Movement controls">
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+          <span class="or">or</span>
+          <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+        </span>
+        <span class="action-keys"><kbd>Q/R</kbd><span>ROTATE</span><kbd id="action-key-e">E</kbd><span id="action-e-label">CONNECT</span><kbd>SPACE</kbd><span>PULSE</span></span>
+        <span class="control-hint"><span class="hint-dot"></span> THE SPORES ARE LISTENING</span>
+      </footer>
+
+      <div class="corner-note" aria-hidden="true">FIELD NOTE&nbsp; 001 <span>✳</span></div>
+    </main>
+    <script src="main.js"></script>
+  </body>
+</html>
